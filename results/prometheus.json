@@ -1,0 +1,134 @@
+{
+  "stamp": {
+    "repo": "prometheus",
+    "ref": "origin/main",
+    "head": "f211ea680fcdca5142b24b01c0983993478e2693",
+    "head_date": "2026-12-01T23:00:42+01:00",
+    "script_sha256": "3ac0de09f9a0"
+  },
+  "metrics": {
+    "window_days": 90,
+    "branch_window_days": 14,
+    "files_total": 1777,
+    "ci_files": [
+      ".github/workflows/approve-workflows.yml",
+      ".github/workflows/automerge-dependabot.yml",
+      ".github/workflows/buf-lint.yml",
+      ".github/workflows/buf.yml",
+      ".github/workflows/check_release_notes.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/codeql-analysis.yml",
+      ".github/workflows/container_description.yml",
+      ".github/workflows/fuzzing.yml",
+      ".github/workflows/govulncheck.yml",
+      ".github/workflows/lock.yml",
+      ".github/workflows/prombench.yml",
+      ".github/workflows/repo_sync.yml",
+      ".github/workflows/scorecards.yml",
+      ".github/workflows/stale.yml",
+      ".github/workflows/zizmor.yml"
+    ],
+    "ci_files_triggered": 9,
+    "ci_triggered_example": ".github/workflows/automerge-dependabot.yml",
+    "ci_runs_tests": [
+      "go test",
+      "make check",
+      "make test"
+    ],
+    "ci_deploy_config": [
+      "publish_main:",
+      "publish_release:",
+      "publish_ui_release:"
+    ],
+    "ci_security_tools": [
+      "codeql",
+      "govulncheck",
+      "scorecard",
+      "zizmor"
+    ],
+    "iac_files": [],
+    "deploy_config_files": [
+      "Dockerfile",
+      "Dockerfile.distroless"
+    ],
+    "test_files": 372,
+    "lockfiles": [
+      "go.sum",
+      "pnpm-lock.yaml"
+    ],
+    "dep_bot": [
+      "renovate.json"
+    ],
+    "codeowners": [
+      "CODEOWNERS"
+    ],
+    "hooks": [],
+    "ops_docs": [],
+    "landings": 455,
+    "landings_via_pr": 453,
+    "merge_commits": 189,
+    "reverts": 0,
+    "weekdays_with_landing": 61,
+    "weekdays_total": 64,
+    "files_per_change_median": 2,
+    "files_per_change_p90": 8,
+    "active_branches": 30,
+    "active_bot_branches": 0,
+    "branches_measured": 30,
+    "branch_age_days_median": 0.05,
+    "branches_older_than_7d": 12,
+    "tags_in_window": 25
+  },
+  "scorecard": [
+    {
+      "practice": "Infrastructure as code",
+      "status": "partial",
+      "evidence": "deploy config only: Dockerfile, Dockerfile.distroless"
+    },
+    {
+      "practice": "Trunk-based development",
+      "status": "found",
+      "evidence": "landings on 61/64 weekdays; 30 branches active in 14d, median commit span 0.05d over 30 branches, 12 over 7d"
+    },
+    {
+      "practice": "Continuous integration",
+      "status": "found",
+      "evidence": "9 of 16 CI files run on push/PR, e.g. .github/workflows/automerge-dependabot.yml"
+    },
+    {
+      "practice": "Test automation",
+      "status": "found",
+      "evidence": "372 test files; test commands in CI files: go test, make check, make test"
+    },
+    {
+      "practice": "Deployment automation",
+      "status": "found",
+      "evidence": "deploy/release config in CI: publish_main:, publish_release:, publish_ui_release:; 25 tags in 90d"
+    },
+    {
+      "practice": "Small batches",
+      "status": "found",
+      "evidence": "455 landings; files per change median 2, p90 8"
+    },
+    {
+      "practice": "Peer review, not a CAB",
+      "status": "found",
+      "evidence": "453/455 landings reference a PR/MR; CODEOWNERS: yes"
+    },
+    {
+      "practice": "Security in the pipeline",
+      "status": "found",
+      "evidence": "dependency bot: renovate.json; scanners in CI: codeql, govulncheck, scorecard, zizmor; lockfiles: go.sum, pnpm-lock.yaml"
+    },
+    {
+      "practice": "Observability and on-call",
+      "status": "ask",
+      "evidence": "a scan cannot judge this, ask the team"
+    },
+    {
+      "practice": "Blameless postmortems",
+      "status": "ask",
+      "evidence": "a scan cannot judge this, ask the team"
+    }
+  ]
+}

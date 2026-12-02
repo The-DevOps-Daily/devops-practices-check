@@ -1,0 +1,170 @@
+{
+  "stamp": {
+    "repo": "flux2",
+    "ref": "origin/main",
+    "head": "bbaaff69c53a0c3422eef80a7612e8e9486ba3df",
+    "head_date": "2026-11-25T13:17:24+02:00",
+    "script_sha256": "3ac0de09f9a0"
+  },
+  "metrics": {
+    "window_days": 90,
+    "branch_window_days": 14,
+    "files_total": 836,
+    "ci_files": [
+      ".github/workflows/action.yaml",
+      ".github/workflows/backport.yaml",
+      ".github/workflows/conformance.yaml",
+      ".github/workflows/e2e-azure.yaml",
+      ".github/workflows/e2e-bootstrap.yaml",
+      ".github/workflows/e2e-gcp.yaml",
+      ".github/workflows/e2e.yaml",
+      ".github/workflows/ossf.yaml",
+      ".github/workflows/release.yaml",
+      ".github/workflows/scan.yaml",
+      ".github/workflows/sync-labels.yaml",
+      ".github/workflows/update.yaml",
+      ".github/workflows/upgrade-fluxcd-pkg.yaml"
+    ],
+    "ci_files_triggered": 12,
+    "ci_triggered_example": ".github/workflows/action.yaml",
+    "ci_runs_tests": [
+      "make test"
+    ],
+    "ci_deploy_config": [
+      "goreleaser",
+      "kubectl apply",
+      "release-flux-cli:",
+      "release-flux-manifests:",
+      "release-provenance:"
+    ],
+    "ci_security_tools": [
+      "codeql",
+      "cosign",
+      "scorecard",
+      "slsa",
+      "syft"
+    ],
+    "iac_files": [
+      "cmd/flux/testdata/build-kustomization/configmaps/kustomization.yaml",
+      "cmd/flux/testdata/build-kustomization/delete-service/kustomization.yaml",
+      "cmd/flux/testdata/build-kustomization/new-namespace-and-configmap/kustomization.yaml",
+      "cmd/flux/testdata/build-kustomization/new-namespace-only/kustomization.yaml",
+      "cmd/flux/testdata/build-kustomization/podinfo-with-my-app/kustomization.yaml",
+      "cmd/flux/testdata/build-kustomization/podinfo/kustomization.yaml",
+      "cmd/flux/testdata/build-kustomization/var-substitution/kustomization.yaml",
+      "cmd/flux/testdata/diff-kustomization/empty/kustomization.yaml",
+      "cmd/flux/testdata/diff-kustomization/kustomization.yaml",
+      "internal/build/testdata/invalid-labels/kustomization.yaml",
+      "internal/build/testdata/invalid-labels/resources/kustomization.yaml",
+      "internal/build/testdata/substitute-strategy/resources/kustomization.yaml",
+      "manifests/bases/helm-controller/kustomization.yaml",
+      "manifests/bases/image-automation-controller/kustomization.yaml",
+      "manifests/bases/image-reflector-controller/kustomization.yaml",
+      "manifests/bases/kustomize-controller/kustomization.yaml",
+      "manifests/bases/notification-controller/kustomization.yaml",
+      "manifests/bases/source-controller/kustomization.yaml",
+      "manifests/bases/source-watcher/kustomization.yaml",
+      "manifests/crds/kustomization.yaml",
+      "manifests/install/kustomization.yaml",
+      "manifests/openshift/kustomization.yaml",
+      "manifests/policies/kustomization.yaml",
+      "manifests/rbac/kustomization.yaml",
+      "manifests/test/kustomization.yaml",
+      "tests/image-automation/kustomization.yaml",
+      "tests/integration/terraform/azure/aks.tf",
+      "tests/integration/terraform/azure/azuredevops.tf",
+      "tests/integration/terraform/azure/event-hub.tf",
+      "tests/integration/terraform/azure/keyvault.tf",
+      "tests/integration/terraform/azure/main.tf",
+      "tests/integration/terraform/azure/outputs.tf",
+      "tests/integration/terraform/azure/variables.tf",
+      "tests/integration/terraform/gcp/gke.tf",
+      "tests/integration/terraform/gcp/kms.tf",
+      "tests/integration/terraform/gcp/main.tf",
+      "tests/integration/terraform/gcp/outputs.tf",
+      "tests/integration/terraform/gcp/pubsub.tf",
+      "tests/integration/terraform/gcp/sourcerepo.tf",
+      "tests/integration/terraform/gcp/variables.tf"
+    ],
+    "deploy_config_files": [
+      "Dockerfile",
+      "netlify.toml"
+    ],
+    "test_files": 130,
+    "lockfiles": [
+      "go.sum"
+    ],
+    "dep_bot": [
+      ".github/dependabot.yml"
+    ],
+    "codeowners": [],
+    "hooks": [],
+    "ops_docs": [],
+    "landings": 74,
+    "landings_via_pr": 74,
+    "merge_commits": 74,
+    "reverts": 0,
+    "weekdays_with_landing": 22,
+    "weekdays_total": 64,
+    "files_per_change_median": 3.0,
+    "files_per_change_p90": 11,
+    "active_branches": 2,
+    "active_bot_branches": 1,
+    "branches_measured": 1,
+    "branch_age_days_median": 18.22,
+    "branches_older_than_7d": 1,
+    "tags_in_window": 4
+  },
+  "scorecard": [
+    {
+      "practice": "Infrastructure as code",
+      "status": "found",
+      "evidence": "40 IaC files, e.g. cmd/flux/testdata/build-kustomization/configmaps/kustomization.yaml"
+    },
+    {
+      "practice": "Trunk-based development",
+      "status": "not found",
+      "evidence": "landings on 22/64 weekdays; 1 branches active in 14d, median commit span 18.22d over 1 branches, 1 over 7d"
+    },
+    {
+      "practice": "Continuous integration",
+      "status": "found",
+      "evidence": "12 of 13 CI files run on push/PR, e.g. .github/workflows/action.yaml"
+    },
+    {
+      "practice": "Test automation",
+      "status": "found",
+      "evidence": "130 test files; test commands in CI files: make test"
+    },
+    {
+      "practice": "Deployment automation",
+      "status": "found",
+      "evidence": "deploy/release config in CI: goreleaser, kubectl apply, release-flux-cli:, release-flux-manifests:; 4 tags in 90d"
+    },
+    {
+      "practice": "Small batches",
+      "status": "found",
+      "evidence": "74 landings; files per change median 3, p90 11"
+    },
+    {
+      "practice": "Peer review, not a CAB",
+      "status": "found",
+      "evidence": "74/74 landings reference a PR/MR; CODEOWNERS: no"
+    },
+    {
+      "practice": "Security in the pipeline",
+      "status": "found",
+      "evidence": "dependency bot: .github/dependabot.yml; scanners in CI: codeql, cosign, scorecard, slsa; lockfiles: go.sum"
+    },
+    {
+      "practice": "Observability and on-call",
+      "status": "ask",
+      "evidence": "a scan cannot judge this, ask the team"
+    },
+    {
+      "practice": "Blameless postmortems",
+      "status": "ask",
+      "evidence": "a scan cannot judge this, ask the team"
+    }
+  ]
+}

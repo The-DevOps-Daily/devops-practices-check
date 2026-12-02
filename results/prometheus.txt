@@ -1,0 +1,14 @@
+prometheus @ f211ea680f (2026-12-01T23:00:42+01:00), window 90d, script 3ac0de09f9a0
+
+  Infrastructure as code     partial    deploy config only: Dockerfile, Dockerfile.distroless
+  Trunk-based development    found      landings on 61/64 weekdays; 30 branches active in 14d, median commit span 0.05d over 30 branches, 12 over 7d
+  Continuous integration     found      9 of 16 CI files run on push/PR, e.g. .github/workflows/automerge-dependabot.yml
+  Test automation            found      372 test files; test commands in CI files: go test, make check, make test
+  Deployment automation      found      deploy/release config in CI: publish_main:, publish_release:, publish_ui_release:; 25 tags in 90d
+  Small batches              found      455 landings; files per change median 2, p90 8
+  Peer review, not a CAB     found      453/455 landings reference a PR/MR; CODEOWNERS: yes
+  Security in the pipeline   found      dependency bot: renovate.json; scanners in CI: codeql, govulncheck, scorecard, zizmor; lockfiles: go.sum, pnpm-lock.yaml
+  Observability and on-call  ask        a scan cannot judge this, ask the team
+  Blameless postmortems      ask        a scan cannot judge this, ask the team
+
+  found 7, partial 1, not found 0, ask a person 2
